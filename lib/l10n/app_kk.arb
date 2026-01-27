@@ -1,0 +1,13 @@
+{
+  "helloWorld": "Сәлем, Әлем!",
+  "settings": "Баптаулар",
+  "appearance": "Сыртқы келбет",
+  "appearanceDescription": "Өзіңізге ұнайтын ашық немесе қараңғы интерфейсті таңдаңыз.",
+  "light": "Ашық",
+  "dark": "Қараңғы",
+  "system": "Жүйелік",
+  "language": "Тіл",
+  "languageDescription": "Өзіңізге ұнайтын тілді таңдаңыз.",
+  "english": "Ағылшын",
+  "kazakh": "Қазақ"
+}

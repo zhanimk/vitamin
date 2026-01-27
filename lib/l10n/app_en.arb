@@ -1,0 +1,13 @@
+{
+  "helloWorld": "Hello World!",
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "appearanceDescription": "Choose your preferred light or dark interface.",
+  "light": "Light",
+  "dark": "Dark",
+  "system": "System",
+  "language": "Language",
+  "languageDescription": "Choose your preferred language.",
+  "english": "English",
+  "kazakh": "Kazakh"
+}

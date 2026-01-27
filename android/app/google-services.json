@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "444486092384",
+    "project_id": "vitan-new-project-2505",
+    "storage_bucket": "vitan-new-project-2505.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:444486092384:android:4313fa519e69d3db8f2505",
+        "android_client_info": {
+          "package_name": "com.example.myapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBq4yxCqekRdqQcYvuP1m21BL3qDSc3_n0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
