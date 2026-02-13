@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myapp/models/vitamin.dart';
@@ -19,6 +20,13 @@ class _AddEditVitaminScreenState extends State<AddEditVitaminScreen> {
   late String _dosage;
   late String _time;
   late String _icon;
+
+  final Map<String, IconData> _iconMap = {
+    'wb_sunny_outlined': Icons.wb_sunny_outlined,
+    'waves_outlined': Icons.waves_outlined,
+    'light_mode_outlined': Icons.light_mode_outlined,
+    'bedtime_outlined': Icons.bedtime_outlined,
+  };
 
   @override
   void initState() {
@@ -141,15 +149,14 @@ class _AddEditVitaminScreenState extends State<AddEditVitaminScreen> {
         labelText: 'Icon',
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
-      items: <String>['wb_sunny_outlined', 'waves_outlined', 'light_mode_outlined', 'bedtime_outlined']
-          .map<DropdownMenuItem<String>>((String value) {
+      items: _iconMap.entries.map<DropdownMenuItem<String>>((entry) {
         return DropdownMenuItem<String>(
-          value: value,
+          value: entry.key,
           child: Row(
             children: [
-              Icon(IconData(int.parse(value), fontFamily: 'MaterialIcons')),
+              Icon(entry.value),
               const SizedBox(width: 10),
-              Text(value),
+              Text(entry.key),
             ],
           ),
         );

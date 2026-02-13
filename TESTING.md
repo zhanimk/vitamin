@@ -1,9 +1,9 @@
-# Инструкция 
+# Инструкция по тестированию
+Этот документ описывает, как запускать тесты в проекте и какие сценарии они покрывают.
 ## Локальный запуск
 ```bash
 flutter test
 ```
-## Имеющиеся тесты
 ### Unit-тесты
 - **Email-валидация:**
   - `returns error string for invalid email`
@@ -11,19 +11,19 @@ flutter test
 - **Пароль-валидация:**
   - `returns error string for invalid password`
   - `returns null for valid password`
-### Integration-тест
-- **Добавление и удаление из избранного:**
-  - `adds and removes product from wishlist`
-- **Добавление и удаление из корзины:**
-  - `adds and removes product from cart`
-- **Добавление и удаление адреса:**
-  - `adds and removes address`
+### Integration-тесты
+- **Управление планом приема витаминов:**
+  - `adds a vitamin to the plan`
+  - `removes a vitamin from the plan`
+  - `toggles the taken status of a vitamin`
 ### UI-тесты
 - **Проверка начального экрана:**
   - `welcomes user and shows login button`
+- **Добавление витамина через UI:**
+  - `adds a vitamin through the UI`
 - **Проверка входа в систему:**
   - `logs in user and navigates to home screen`
 - **Проверка регистрации:**
   - `registers user and navigates to home screen`
 ## Необходимые данные
-Для запуска тестов не требуются специальные данные или учетные записи. Все необходимые данные мокируются.
+Для запуска тестов не требуются специальные данные или реальные учетные записи. Вся внешняя логика (например, аутентификация через Firebase) и работа с API мокируется, что обеспечивает стабильность и независимость тестов от внешних сервисов.
