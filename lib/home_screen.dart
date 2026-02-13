@@ -68,41 +68,38 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       ),
     ];
 
-    return CustomScrollView(
-      slivers: [
-        SliverAppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          pinned: true,
-          automaticallyImplyLeading: false,
-          flexibleSpace: FlexibleSpaceBar(
-            title: _buildHeader(user, context),
-            titlePadding: const EdgeInsets.only(left: 16, bottom: 16, right: 16),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        automaticallyImplyLeading: false,
+        title: _buildHeader(user, context),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.logout, color: colorScheme.onSurface, size: 28),
+            onPressed: () async {
+              await FirebaseAuth.instance.signOut();
+              if (context.mounted) context.go('/login');
+            },
+            tooltip: 'Logout',
           ),
-          expandedHeight: 120,
-           actions: [
-            IconButton(
-              icon: Icon(Icons.logout, color: colorScheme.onSurface, size: 28),
-              onPressed: () async {
-                await FirebaseAuth.instance.signOut();
-                if (context.mounted) context.go('/login');
-              },
-              tooltip: 'Logout',
-            ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        SliverPadding(
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 16),
               _AnimatedListItem(
                 index: 0,
                 controller: _staggeredController,
                 child: _buildDailyPlanCard(context),
               ),
               const SizedBox(height: 24),
-               _AnimatedListItem(
+              _AnimatedListItem(
                 index: 1,
                 controller: _staggeredController,
                 child: _buildFeaturedProductsCarousel(context, featuredProducts),
@@ -110,19 +107,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               const SizedBox(height: 24),
               ...List.generate(dashboardItems.length, (index) {
                 return _AnimatedListItem(
-                  index: index + 2, 
-                  controller: _staggeredController, 
+                  index: index + 2,
+                  controller: _staggeredController,
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 12.0),
-                    child: dashboardItems[index]
-                  )
+                    child: dashboardItems[index],
+                  ),
                 );
               }),
-               const SizedBox(height: 100), // Add space for the bottom nav bar and FAB
-            ]),
+              const SizedBox(height: 100), // Add space for the bottom nav bar and FAB
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 
@@ -130,20 +127,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.end,
       children: [
         Text(
           'Welcome Back,',
-           style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w300, 
-            color: theme.colorScheme.onSurface.withAlpha(178) // 0.7 opacity
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w300,
+            color: theme.colorScheme.onSurface.withAlpha(178), // 0.7 opacity
           ),
         ),
         Text(
           user?.displayName ?? user?.email?.split('@').first ?? 'Friend',
-          style: theme.textTheme.headlineLarge?.copyWith(
+          style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
-            color: theme.colorScheme.onSurface
+            color: theme.colorScheme.onSurface,
           ),
         ),
       ],
@@ -178,11 +174,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                 Text(
+                Text(
                   'Your Daily Plan',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
-                 CircularPercentIndicator(
+                CircularPercentIndicator(
                   radius: 35.0,
                   lineWidth: 8.0,
                   percent: progress,
@@ -199,25 +195,25 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ),
             const SizedBox(height: 10),
             Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Flexible(
-                    child: Text(
-                       '${planProvider.vitamins.where((v) => v.isTaken).length} of ${planProvider.vitamins.length} completed today',
-                       style: TextStyle(color: Colors.white.withAlpha(230), fontSize: 15), // 0.9 opacity
-                     ),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Flexible(
+                  child: Text(
+                    '${planProvider.vitamins.where((v) => v.isTaken).length} of ${planProvider.vitamins.length} completed today',
+                    style: TextStyle(color: Colors.white.withAlpha(230), fontSize: 15), // 0.9 opacity
                   ),
-                  const SizedBox(width: 16),
-                  const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 24),
-                ],
-              ),
+                ),
+                const SizedBox(width: 16),
+                const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 24),
+              ],
+            ),
           ],
         ),
       ),
     );
   }
-  
+
   Widget _buildFeaturedProductsCarousel(BuildContext context, List<Product> products) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,7 +236,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             enlargeCenterPage: true,
             enlargeFactor: 0.2,
             autoPlayInterval: const Duration(seconds: 5),
-             padEnds: false,
+            padEnds: false,
           ),
         ),
       ],

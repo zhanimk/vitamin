@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+  const RegisterScreen({super.key, this.auth});
+
+  final FirebaseAuth? auth;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -15,6 +17,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _confirmPasswordController = TextEditingController();
   String? _error;
 
+  FirebaseAuth get _auth => widget.auth ?? FirebaseAuth.instance;
+
   Future<void> _register() async {
     if (_passwordController.text != _confirmPasswordController.text) {
       setState(() {
@@ -23,7 +27,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
     try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      await _auth.createUserWithEmailAndPassword(
         email: _emailController.text,
         password: _passwordController.text,
       );

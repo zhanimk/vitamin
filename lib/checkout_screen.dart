@@ -20,7 +20,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   @override
   Widget build(BuildContext context) {
     final cartProvider = Provider.of<CartProvider>(context);
-    final orderHistoryProvider = Provider.of<OrderHistoryProvider>(context);
+    final orderHistoryProvider = Provider.of<OrderHistoryProvider>(context, listen: false);
     
     final subtotal = cartProvider.totalPrice;
     final discountAmount = _getDiscountAmount(cartProvider, subtotal);
@@ -34,7 +34,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         title: Text('Checkout', style: GoogleFonts.playfairDisplay(fontWeight: FontWeight.bold, fontSize: 28)),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 24),
-          onPressed: () => context.pop(),
+          onPressed: () => context.go('/cart'),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,

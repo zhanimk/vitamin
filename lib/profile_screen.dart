@@ -6,8 +6,24 @@ import 'package:myapp/providers/order_history_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Fetch order history safely after the first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        Provider.of<OrderHistoryProvider>(context, listen: false).fetchOrders();
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

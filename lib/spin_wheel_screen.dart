@@ -31,6 +31,7 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> with TickerProviderSt
   String? _wonPrize;
   bool _isSpinning = false;
   bool _spinCompleted = false;
+  bool _isCompletingOrder = false; // To show loading indicator
 
   late AnimationController _buttonAnimationController;
   late Animation<double> _buttonScaleAnimation;
@@ -93,17 +94,39 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> with TickerProviderSt
     );
   }
 
-  void _completeOrder() {
+  Future<void> _completeOrder() async {
+    if (_isCompletingOrder) return;
+
+    setState(() {
+      _isCompletingOrder = true;
+    });
+
     final orderHistoryProvider = Provider.of<OrderHistoryProvider>(context, listen: false);
     
-    orderHistoryProvider.addOrder(
-        products: widget.orderData['products'] as List<Product>,
-        total: widget.orderData['total'] as double,
-        discount: widget.orderData['discount'] as String?,
-        prizeWon: _wonPrize, 
-    );
-
-    context.go('/order-success', extra: widget.orderData['total']);
+    try {
+      await orderHistoryProvider.addOrder(
+          products: widget.orderData['products'] as List<Product>,
+          total: widget.orderData['total'] as double,
+          discount: widget.orderData['discount'] as String?,
+          prizeWon: _wonPrize, 
+      );
+      
+      if (mounted) {
+        context.go('/order-success', extra: widget.orderData['total']);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to save order: $e')),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isCompletingOrder = false;
+        });
+      }
+    }
   }
 
 
@@ -220,7 +243,13 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> with TickerProviderSt
         shadowColor: const Color(0xFF8A2BE2).withAlpha(150),
       ),
       onPressed: _completeOrder,
-      child: Text('Complete Order', style: GoogleFonts.lato(fontSize: 18, fontWeight: FontWeight.bold)),
+      child: _isCompletingOrder
+          ? const SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
+            )
+          : Text('Complete Order', style: GoogleFonts.lato(fontSize: 18, fontWeight: FontWeight.bold)),
     );
   }
 }
